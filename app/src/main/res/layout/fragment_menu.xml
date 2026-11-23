@@ -7,7 +7,6 @@
     android:background="#FAF7F2"
     tools:context=".MenuFragment">
 
-    <!-- Header Title -->
     <TextView
         android:id="@+id/tvHeaderTitle"
         android:layout_width="0dp"
@@ -34,14 +33,13 @@
         app:layout_constraintTop_toTopOf="@+id/tvHeaderTitle"
         app:tint="#FFFFFF" />
 
-    <!-- Search Bar Input -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearchMenu"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:layout_marginEnd="16dp"
         android:hint="Cari menu mie ayam..."
         app:layout_constraintEnd_toEndOf="parent"
@@ -55,19 +53,50 @@
             android:inputType="text" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- RecyclerView Daftar Menu -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddMenu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="6dp"
+        android:backgroundTint="#9E0B0F"
+        android:text="+ Tambah Menu"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toStartOf="@+id/btnOpenOrders"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tilSearchMenu" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnOpenOrders"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="#E67E22"
+        android:text="Kelola Pesanan (CRUD 2)"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btnAddMenu"
+        app:layout_constraintTop_toBottomOf="@+id/tilSearchMenu" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMenu"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:clipToPadding="false"
         android:paddingHorizontal="16dp"
         android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tilSearchMenu"
-        tools:listitem="@layout/item_menu" />
+        app:layout_constraintTop_toBottomOf="@+id/btnAddMenu"
+        tools:listitem="@layout/item_menu_supabase" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

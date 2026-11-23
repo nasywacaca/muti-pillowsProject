@@ -48,6 +48,9 @@
         <activity
             android:name=".OnBoardingActivity"
             android:exported="false" />
+        <activity
+            android:name=".OrderCrudActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
