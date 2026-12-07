@@ -100,19 +100,37 @@
                 android:src="@drawable/poster" />
         </androidx.cardview.widget.CardView>
 
+        <!-- Tombol Scan QR Meja & Struk Bayar -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenQrTable"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="20dp"
+            android:backgroundTint="#9E0B0F"
+            android:text="Scan QR Meja &amp; Struk Bayar"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:cornerRadius="14dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cardPoster" />
+
         <!-- Judul Section Grid -->
         <TextView
             android:id="@+id/tvGridTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:text="Menu Favorit Niki Eco"
             android:textColor="#9E0B0F"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/cardPoster" />
+            app:layout_constraintTop_toBottomOf="@+id/btnOpenQrTable" />
 
         <!-- GridLayout 2 Kolom x 2 Baris -->
         <GridLayout

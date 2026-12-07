@@ -46,6 +46,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvOrderHeader" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnQrStrukOrder"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="6dp"
+        android:backgroundTint="#D84315"
+        android:text="Scan QR Meja &amp; Buat QR Struk Bayar"
+        android:textColor="#FFFFFF"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnAddOrder" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvOrders"
         android:layout_width="0dp"
@@ -58,7 +72,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnAddOrder"
+        app:layout_constraintTop_toBottomOf="@+id/btnQrStrukOrder"
         app:layout_constraintVertical_bias="1.0"
         tools:listitem="@layout/item_order" />
 

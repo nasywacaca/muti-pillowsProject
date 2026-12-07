@@ -51,6 +51,11 @@
         <activity
             android:name=".OrderCrudActivity"
             android:exported="false" />
+        <activity
+            android:name=".QrOrderActivity"
+            android:exported="false" />
     </application>
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
 
 </manifest>
