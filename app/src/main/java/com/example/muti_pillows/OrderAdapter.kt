@@ -10,31 +10,33 @@ import com.google.android.material.button.MaterialButton
 
 class OrderAdapter(
     private var orderList: List<OrderModel>,
-    private val onEditClick: (OrderModel) -> Unit,
+    private val onStatusClick: (OrderModel) -> Unit,
     private val onDeleteClick: (OrderModel) -> Unit
 ) : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
     class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvCustomer: TextView = view.findViewById(R.id.tvOrderCustomer)
-        val tvMenu: TextView = view.findViewById(R.id.tvOrderMenu)
-        val tvNote: TextView = view.findViewById(R.id.tvOrderNote)
-        val btnEdit: MaterialButton = view.findViewById(R.id.btnEditOrder)
-        val btnDelete: MaterialButton = view.findViewById(R.id.btnDeleteOrder)
+        val tvOrderCustomer: TextView = view.findViewById(R.id.tvOrderCustomer)
+        val tvOrderMenuQty: TextView = view.findViewById(R.id.tvOrderMenuQty)
+        val tvOrderNote: TextView = view.findViewById(R.id.tvOrderNote)
+        val btnEditOrder: MaterialButton = view.findViewById(R.id.btnEditOrder)
+        val btnDeleteOrder: MaterialButton = view.findViewById(R.id.btnDeleteOrder)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): OrderViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_order, parent, false)
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_order_crud, parent, false)
         return OrderViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: OrderViewHolder, position: Int) {
         val item = orderList[position]
-        holder.tvCustomer.text = "Pemesan: ${item.nama_pemesan}"
-        holder.tvMenu.text = "${item.menu_pilihan} (${item.jumlah} porsi)"
-        holder.tvNote.text = "Catatan: ${if (item.catatan.isNullOrBlank()) "-" else item.catatan}"
+        holder.tvOrderCustomer.text = "Pemesan: ${item.nama_pemesan}"
+        holder.tvOrderMenuQty.text = "${item.menu_pilihan} (${item.jumlah} porsi)"
+        holder.tvOrderNote.text = "Status & Catatan: ${item.catatan}"
 
-        holder.btnEdit.setOnClickListener { onEditClick(item) }
-        holder.btnDelete.setOnClickListener { onDeleteClick(item) }
+        holder.btnEditOrder.text = "STATUS"
+        holder.btnEditOrder.setOnClickListener { onStatusClick(item) }
+        holder.btnDeleteOrder.setOnClickListener { onDeleteClick(item) }
     }
 
     override fun getItemCount(): Int = orderList.size

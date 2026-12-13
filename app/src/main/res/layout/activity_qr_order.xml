@@ -31,89 +31,122 @@
         app:layout_constraintTop_toTopOf="@+id/tvQrHeader"
         app:tint="#FFFFFF" />
 
-    <TextView
-        android:id="@+id/tvTableStatus"
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="20dp"
-        android:background="#FFF3E0"
-        android:gravity="center"
-        android:padding="14dp"
-        android:text="Nomor Meja: Belum di-scan"
-        android:textColor="#9E0B0F"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvQrHeader" />
+        app:layout_constraintTop_toBottomOf="@+id/tvQrHeader">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnScanTableQr"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="#9E0B0F"
-        android:text="1. Scan QR Code Nomor Meja"
-        android:textColor="#FFFFFF"
-        app:cornerRadius="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTableStatus" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="28dp">
 
-    <EditText
-        android:id="@+id/etOrderReceipt"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="24dp"
-        android:hint="Detail pesanan (otomatis terisi dari order terakhir)"
-        android:inputType="textMultiLine"
-        android:padding="12dp"
-        android:textColor="#212121"
-        android:textSize="14sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnScanTableQr" />
+            <TextView
+                android:id="@+id/tvTableStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:background="#FFF3E0"
+                android:gravity="center"
+                android:padding="14dp"
+                android:text="Nomor Meja: Belum di-scan"
+                android:textColor="#9E0B0F"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnGenerateReceiptQr"
-        android:layout_width="0dp"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="10dp"
-        android:backgroundTint="#D84315"
-        android:text="2. Generate QR Struk Pembayaran"
-        android:textColor="#FFFFFF"
-        app:cornerRadius="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etOrderReceipt" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnScanTableQr"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#9E0B0F"
+                android:text="1. Scan QR Code Nomor Meja"
+                android:textColor="#FFFFFF"
+                app:cornerRadius="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvTableStatus" />
 
-    <ImageView
-        android:id="@+id/ivReceiptQr"
-        android:layout_width="210dp"
-        android:layout_height="210dp"
-        android:layout_marginTop="20dp"
-        android:background="#FFFFFF"
-        android:contentDescription="QR Code Struk"
-        android:elevation="4dp"
-        android:padding="12dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnGenerateReceiptQr" />
+            <EditText
+                android:id="@+id/etOrderReceipt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:hint="Detail pesanan (otomatis terisi dari order terakhir)"
+                android:inputType="textMultiLine"
+                android:padding="12dp"
+                android:textColor="#212121"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnScanTableQr" />
 
-    <TextView
-        android:id="@+id/tvQrNote"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:text="Tunjukkan QR Struk ini ke kasir Niki Eco 602"
-        android:textColor="#5D4037"
-        android:textSize="13sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ivReceiptQr" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGenerateReceiptQr"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#D84315"
+                android:text="2. Generate QR Struk Pembayaran"
+                android:textColor="#FFFFFF"
+                app:cornerRadius="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/etOrderReceipt" />
+
+            <ImageView
+                android:id="@+id/ivReceiptQr"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_marginTop="18dp"
+                android:background="#FFFFFF"
+                android:contentDescription="QR Code Struk"
+                android:elevation="4dp"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/btnGenerateReceiptQr" />
+
+            <TextView
+                android:id="@+id/tvQrNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Tunjukkan QR Struk ini ke kasir Niki Eco 602"
+                android:textColor="#5D4037"
+                android:textSize="13sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ivReceiptQr" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConfirmQrPaid"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="18dp"
+                android:backgroundTint="#B14827"
+                android:text="3. SUDAH TUNJUKKAN QR &amp; BAYAR"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tvQrNote" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

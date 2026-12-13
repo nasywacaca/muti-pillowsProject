@@ -1,5 +1,6 @@
 package com.example.muti_pillows
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -28,56 +29,66 @@ class RegisterActivity : AppCompatActivity() {
             val username = etUsername?.text.toString().trim()
             val password = etPassword?.text.toString().trim()
 
-            if (name.isNotEmpty() && phone.isNotEmpty() && username.isNotEmpty() && password.isNotEmpty()) {
-                btnSubmitRegister.isEnabled = false
-                btnSubmitRegister.text = "Menyimpan..."
+            if (name.isEmpty() || phone.isEmpty() || username.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Harap isi semua kolom formulir!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-                val newUser = UserModel(
-                    nama = name,
-                    email = username, // Menyimpan username/email ke kolom email di tabel users
-                    password = password,
-                    no_hp = phone
-                )
+            btnSubmitRegister.isEnabled = false
+            btnSubmitRegister.text = "Menyimpan..."
 
-                lifecycleScope.launch {
-                    try {
-                        val response = SupabaseApiClient.apiService.registerUser(newUser)
-                        if (response.isSuccessful) {
-                            Toast.makeText(
-                                this@RegisterActivity,
-                                "Registrasi berhasil tersimpan ke Supabase!",
-                                Toast.LENGTH_SHORT
-                            ).show()
+            val newUser = UserModel(
+                nama = name,
+                email = username,
+                password = password,
+                no_hp = phone
+            )
 
-                            val intent = Intent(this@RegisterActivity, OtpVerificationActivity::class.java)
-                            intent.putExtra("EXTRA_NAME", name)
-                            intent.putExtra("EXTRA_PHONE", phone)
-                            intent.putExtra("EXTRA_USERNAME", username)
-                            intent.putExtra("EXTRA_PASSWORD", password)
-                            startActivity(intent)
-                            finish()
-                        } else {
-                            btnSubmitRegister.isEnabled = true
-                            btnSubmitRegister.text = "Daftar"
-                            Toast.makeText(
-                                this@RegisterActivity,
-                                "Gagal daftar (${response.code()}): Email/Username mungkin sudah terdaftar",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    } catch (e: Exception) {
+            lifecycleScope.launch {
+                try {
+                    val response = SupabaseApiClient.apiService.registerUser(newUser)
+                    if (response.isSuccessful) {
+                        saveLocalAndProceed(name, phone, username, password, "Registrasi berhasil tersimpan ke Supabase!")
+                    } else {
                         btnSubmitRegister.isEnabled = true
                         btnSubmitRegister.text = "Daftar"
                         Toast.makeText(
                             this@RegisterActivity,
-                            "Error koneksi: ${e.message}",
+                            "Gagal daftar (${response.code()}): Username sudah terdaftar",
                             Toast.LENGTH_LONG
                         ).show()
                     }
+                } catch (e: Exception) {
+                    // Tetap simpan ke SharedPreferences lokal agar aplikasi bisa lanjut saat offline
+                    saveLocalAndProceed(name, phone, username, password, "Registrasi berhasil disimpan secara lokal!")
                 }
-            } else {
-                Toast.makeText(this, "Harap isi semua kolom formulir!", Toast.LENGTH_SHORT).show()
             }
         }
+    }
+
+    private fun saveLocalAndProceed(
+        name: String,
+        phone: String,
+        username: String,
+        password: String,
+        message: String
+    ) {
+        val sharedPref = getSharedPreferences("UserSession", Context.MODE_PRIVATE)
+        sharedPref.edit()
+            .putString("reg_name", name)
+            .putString("reg_phone", phone)
+            .putString("reg_username", username)
+            .putString("reg_password", password)
+            .apply()
+
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+
+        val intent = Intent(this, OtpVerificationActivity::class.java)
+        intent.putExtra("EXTRA_NAME", name)
+        intent.putExtra("EXTRA_PHONE", phone)
+        intent.putExtra("EXTRA_USERNAME", username)
+        intent.putExtra("EXTRA_PASSWORD", password)
+        startActivity(intent)
+        finish()
     }
 }

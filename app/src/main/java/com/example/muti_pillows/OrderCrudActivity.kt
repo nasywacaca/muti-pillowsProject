@@ -1,10 +1,10 @@
 package com.example.muti_pillows
 
 import android.app.AlertDialog
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 class OrderCrudActivity : AppCompatActivity() {
 
     private lateinit var orderAdapter: OrderAdapter
+    private lateinit var tvOrderCount: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,66 +27,104 @@ class OrderCrudActivity : AppCompatActivity() {
 
         val btnBackOrder = findViewById<ImageView>(R.id.btnBackOrder)
         val btnAddOrder = findViewById<MaterialButton>(R.id.btnAddOrder)
-        val btnQrStrukOrder = findViewById<MaterialButton>(R.id.btnQrStrukOrder)
         val rvOrders = findViewById<RecyclerView>(R.id.rvOrders)
+        tvOrderCount = findViewById(R.id.tvOrderCount)
 
-        btnBackOrder.setOnClickListener {
-            finish()
-        }
-
-        btnQrStrukOrder.setOnClickListener {
-            startActivity(Intent(this, QrOrderActivity::class.java))
-        }
+        btnBackOrder.setOnClickListener { finish() }
 
         orderAdapter = OrderAdapter(
             orderList = emptyList(),
-            onEditClick = { order -> showOrderDialog(order) },
+            onStatusClick = { order -> showStatusDialog(order) },
             onDeleteClick = { order -> confirmDeleteOrder(order) }
         )
         rvOrders.layoutManager = LinearLayoutManager(this)
         rvOrders.adapter = orderAdapter
 
-        btnAddOrder.setOnClickListener {
-            showOrderDialog(null)
-        }
+        btnAddOrder.setOnClickListener { showManualOrderDialog() }
 
         loadOrders()
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshList(AppDataRepository.orderList)
+    }
+
+    private fun refreshList(list: List<OrderModel>) {
+        orderAdapter.updateData(list.toList())
+        tvOrderCount.text = "Daftar Pesanan Masuk (${list.size})"
+    }
+
     private fun loadOrders() {
+        refreshList(AppDataRepository.orderList)
         lifecycleScope.launch {
             try {
                 val data = SupabaseApiClient.apiService.getOrders()
-                orderAdapter.updateData(data)
-            } catch (e: Exception) {
-                Toast.makeText(this@OrderCrudActivity, "Gagal muat pesanan: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
+                if (data.isNotEmpty()) {
+                    AppDataRepository.orderList.clear()
+                    AppDataRepository.orderList.addAll(data)
+                    refreshList(AppDataRepository.orderList)
+                }
+            } catch (_: Exception) { }
         }
     }
 
-    private fun showOrderDialog(existingOrder: OrderModel?) {
+    private fun showStatusDialog(order: OrderModel) {
+        val statusOptions = arrayOf(
+            "Sedang Dibuat di Dapur",
+            "Pesanan Sudah Diantar ke Meja",
+            "Pesanan Sudah Dibayar & Selesai"
+        )
+
+        AlertDialog.Builder(this)
+            .setTitle("Update Status: ${order.nama_pemesan}")
+            .setItems(statusOptions) { _, which ->
+                val chosenStatus = statusOptions[which]
+                val currentNote = order.catatan ?: "-"
+                val cleanNote = currentNote.replace(Regex("^\\[.*?]\\s*"), "")
+                val updatedOrder = OrderModel(
+                    id = order.id,
+                    nama_pemesan = order.nama_pemesan,
+                    menu_pilihan = order.menu_pilihan,
+                    jumlah = order.jumlah,
+                    catatan = "[$chosenStatus] $cleanNote"
+                )
+
+                val idx = AppDataRepository.orderList.indexOfFirst { it.id == order.id }
+                if (idx != -1) AppDataRepository.orderList[idx] = updatedOrder
+                refreshList(AppDataRepository.orderList)
+
+                lifecycleScope.launch {
+                    try {
+                        SupabaseApiClient.apiService.updateOrder("eq.${order.id}", updatedOrder)
+                    } catch (_: Exception) { }
+                }
+
+                Toast.makeText(
+                    this,
+                    "Notif Terkirim: $chosenStatus (${order.nama_pemesan})",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun showManualOrderDialog() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_form_order, null)
         val etCustomer = dialogView.findViewById<TextInputEditText>(R.id.etOrderCustomer)
         val etMenu = dialogView.findViewById<TextInputEditText>(R.id.etOrderMenu)
         val etQty = dialogView.findViewById<TextInputEditText>(R.id.etOrderQty)
         val etNote = dialogView.findViewById<TextInputEditText>(R.id.etOrderNote)
 
-        if (existingOrder != null) {
-            etCustomer.setText(existingOrder.nama_pemesan)
-            etMenu.setText(existingOrder.menu_pilihan)
-            etQty.setText(existingOrder.jumlah.toString())
-            etNote.setText(existingOrder.catatan)
-        }
-
-        val title = if (existingOrder == null) "Tambah Pesanan" else "Edit Pesanan"
         AlertDialog.Builder(this)
-            .setTitle(title)
+            .setTitle("Tambah Pesanan Manual (Kasir)")
             .setView(dialogView)
             .setPositiveButton("Simpan") { _, _ ->
                 val customer = etCustomer.text.toString().trim()
                 val menu = etMenu.text.toString().trim()
                 val qtyStr = etQty.text.toString().trim()
-                val note = etNote.text.toString().trim()
+                val note = etNote.text.toString().trim().ifEmpty { "-" }
 
                 if (customer.isEmpty() || menu.isEmpty() || qtyStr.isEmpty()) {
                     Toast.makeText(this, "Pemesan, menu, dan jumlah wajib diisi!", Toast.LENGTH_SHORT).show()
@@ -93,48 +132,22 @@ class OrderCrudActivity : AppCompatActivity() {
                 }
 
                 val payload = OrderModel(
+                    id = System.currentTimeMillis(),
                     nama_pemesan = customer,
                     menu_pilihan = menu,
                     jumlah = qtyStr.toIntOrNull() ?: 1,
-                    catatan = note
+                    catatan = "[Sedang Dibuat] $note"
                 )
 
-                if (existingOrder == null) {
-                    createOrder(payload)
-                } else {
-                    updateOrder(existingOrder.id!!, payload)
+                AppDataRepository.orderList.add(0, payload)
+                refreshList(AppDataRepository.orderList)
+                lifecycleScope.launch {
+                    try { SupabaseApiClient.apiService.createOrder(payload) } catch (_: Exception) { }
                 }
+                Toast.makeText(this, "Pesanan ditambahkan!", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Batal", null)
             .show()
-    }
-
-    private fun createOrder(order: OrderModel) {
-        lifecycleScope.launch {
-            try {
-                val res = SupabaseApiClient.apiService.createOrder(order)
-                if (res.isSuccessful) {
-                    Toast.makeText(this@OrderCrudActivity, "Pesanan ditambahkan!", Toast.LENGTH_SHORT).show()
-                    loadOrders()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(this@OrderCrudActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-
-    private fun updateOrder(id: Long, order: OrderModel) {
-        lifecycleScope.launch {
-            try {
-                val res = SupabaseApiClient.apiService.updateOrder("eq.$id", order)
-                if (res.isSuccessful) {
-                    Toast.makeText(this@OrderCrudActivity, "Pesanan diperbarui!", Toast.LENGTH_SHORT).show()
-                    loadOrders()
-                }
-            } catch (e: Exception) {
-                Toast.makeText(this@OrderCrudActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
     }
 
     private fun confirmDeleteOrder(order: OrderModel) {
@@ -142,17 +155,12 @@ class OrderCrudActivity : AppCompatActivity() {
             .setTitle("Hapus Pesanan")
             .setMessage("Hapus pesanan atas nama '${order.nama_pemesan}'?")
             .setPositiveButton("Hapus") { _, _ ->
+                AppDataRepository.orderList.removeAll { it.id == order.id }
+                refreshList(AppDataRepository.orderList)
                 lifecycleScope.launch {
-                    try {
-                        val res = SupabaseApiClient.apiService.deleteOrder("eq.${order.id}")
-                        if (res.isSuccessful) {
-                            Toast.makeText(this@OrderCrudActivity, "Pesanan dihapus!", Toast.LENGTH_SHORT).show()
-                            loadOrders()
-                        }
-                    } catch (e: Exception) {
-                        Toast.makeText(this@OrderCrudActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-                    }
+                    try { SupabaseApiClient.apiService.deleteOrder("eq.${order.id}") } catch (_: Exception) { }
                 }
+                Toast.makeText(this, "Pesanan dihapus!", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Batal", null)
             .show()

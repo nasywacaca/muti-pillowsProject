@@ -28,7 +28,31 @@ class ProfileFragment : Fragment() {
         val btnCallOutlet = view.findViewById<MaterialButton>(R.id.btnCallOutlet)
         val lvOutletInfo = view.findViewById<ListView>(R.id.lvOutletInfo)
 
-        // Data untuk SimpleAdapter
+        // Layanan Pelanggan
+        view.findViewById<MaterialButton>(R.id.btnMenuPromo)?.setOnClickListener {
+            startActivity(Intent(requireContext(), PromoVoucherActivity::class.java))
+        }
+        view.findViewById<MaterialButton>(R.id.btnMenuCabang)?.setOnClickListener {
+            startActivity(Intent(requireContext(), OutletLocationActivity::class.java))
+        }
+        view.findViewById<MaterialButton>(R.id.btnMenuRiwayat)?.setOnClickListener {
+            startActivity(Intent(requireContext(), OrderHistoryActivity::class.java))
+        }
+        view.findViewById<MaterialButton>(R.id.btnMenuReview)?.setOnClickListener {
+            startActivity(Intent(requireContext(), ReviewPelangganActivity::class.java))
+        }
+        view.findViewById<MaterialButton>(R.id.btnMenuFaq)?.setOnClickListener {
+            startActivity(Intent(requireContext(), FaqBantuanActivity::class.java))
+        }
+
+        // Pengelola Outlet (Terpisah rapi)
+        view.findViewById<MaterialButton>(R.id.btnAdminKelolaMenu)?.setOnClickListener {
+            startActivity(Intent(requireContext(), KelolaMenuActivity::class.java))
+        }
+        view.findViewById<MaterialButton>(R.id.btnAdminKelolaOrder)?.setOnClickListener {
+            startActivity(Intent(requireContext(), OrderCrudActivity::class.java))
+        }
+
         val outletData = listOf(
             mapOf("title" to "Alamat Utama", "detail" to "Jl. Umban Sari No. 602, Rumbai, Pekanbaru"),
             mapOf("title" to "Jam Operasional", "detail" to "Setiap Hari: 10.00 - 22.00 WIB"),
@@ -49,13 +73,11 @@ class ProfileFragment : Fragment() {
             Toast.makeText(requireContext(), "${selected["title"]}: ${selected["detail"]}", Toast.LENGTH_SHORT).show()
         }
 
-        // Klik ikon Home di toolbar atas -> Pindah ke Tab Home
         btnHomeProfile?.setOnClickListener {
             val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottomNavigation)
             bottomNav.selectedItemId = R.id.nav_home
         }
 
-        // Klik Tombol Hubungi Outlet -> Membuka Phone Dialer
         btnCallOutlet?.setOnClickListener {
             val phoneNumber = "081234567890"
             val intent = Intent(Intent.ACTION_DIAL).apply {
@@ -64,10 +86,12 @@ class ProfileFragment : Fragment() {
             startActivity(intent)
         }
 
-        // Fungsi Logout
         btnLogout?.setOnClickListener {
             val sharedPref = requireActivity().getSharedPreferences("UserSession", Context.MODE_PRIVATE)
-            sharedPref.edit().clear().apply()
+            sharedPref.edit()
+                .putBoolean("isLogin", false)
+                .remove("username")
+                .apply()
 
             Toast.makeText(requireContext(), "Berhasil Logout", Toast.LENGTH_SHORT).show()
 

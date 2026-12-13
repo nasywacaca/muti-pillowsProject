@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
 data class MenuItem(
@@ -15,13 +14,14 @@ data class MenuItem(
 )
 
 class MenuAdapter(
-    private var menuList: List<MenuItem>
+    private var menuList: List<MenuItem>,
+    private val onItemClick: ((MenuItem) -> Unit)? = null
 ) : RecyclerView.Adapter<MenuAdapter.MenuViewHolder>() {
 
     class MenuViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imgMenu: ImageView = view.findViewById(R.id.imgMenu)
-        val tvMenuName: TextView = view.findViewById(R.id.tvMenuName)
-        val tvMenuPrice: TextView = view.findViewById(R.id.tvMenuPrice)
+        val imgMenu: ImageView? = view.findViewById(R.id.imgMenu)
+        val tvMenuName: TextView? = view.findViewById(R.id.tvMenuName)
+        val tvMenuPrice: TextView? = view.findViewById(R.id.tvMenuPrice)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MenuViewHolder {
@@ -32,16 +32,12 @@ class MenuAdapter(
 
     override fun onBindViewHolder(holder: MenuViewHolder, position: Int) {
         val item = menuList[position]
-        holder.tvMenuName.text = item.name
-        holder.tvMenuPrice.text = item.price
-        holder.imgMenu.setImageResource(item.imageResId)
+        holder.tvMenuName?.text = item.name
+        holder.tvMenuPrice?.text = item.price
+        holder.imgMenu?.setImageResource(item.imageResId)
 
         holder.itemView.setOnClickListener {
-            Toast.makeText(
-                holder.itemView.context,
-                "Dipilih: ${item.name} (${item.price})",
-                Toast.LENGTH_SHORT
-            ).show()
+            onItemClick?.invoke(item)
         }
     }
 

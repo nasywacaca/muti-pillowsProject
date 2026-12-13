@@ -14,7 +14,7 @@
         android:layout_height="wrap_content"
         android:background="#9E0B0F"
         android:padding="16dp"
-        android:text="Daftar Menu Mie Ayam"
+        android:text="Katalog Menu Mie Ayam"
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
@@ -22,6 +22,17 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnBackMenuList"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="20dp"
+        android:src="@drawable/ic_home"
+        app:layout_constraintBottom_toBottomOf="@+id/tvHeaderTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvHeaderTitle"
+        app:tint="#FFFFFF" />
 
     <ScrollView
         android:layout_width="0dp"

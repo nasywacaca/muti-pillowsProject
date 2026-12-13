@@ -4,8 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="#FFFFFF"
     app:cardCornerRadius="12dp"
-    app:cardElevation="4dp">
+    app:cardElevation="3dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -14,10 +15,10 @@
 
         <ImageView
             android:id="@+id/imgMenu"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/polosan"
+            android:src="@drawable/komplit"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -26,8 +27,8 @@
             android:id="@+id/tvMenuName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:text="Nama Menu"
+            android:layout_marginStart="14dp"
+            android:text="Mie Ayam Komplit"
             android:textColor="#212121"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -39,9 +40,9 @@
             android:id="@+id/tvMenuPrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="14dp"
             android:layout_marginTop="8dp"
-            android:text="Rp 10.000"
+            android:text="Rp 18.000"
             android:textColor="#9E0B0F"
             android:textSize="14sp"
             android:textStyle="bold"

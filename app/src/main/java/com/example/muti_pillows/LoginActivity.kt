@@ -28,32 +28,40 @@ class LoginActivity : AppCompatActivity() {
             val username = etUsername?.text.toString().trim()
             val password = etPassword?.text.toString().trim()
 
+            if (username.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Isi Username dan Password terlebih dahulu!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             val sharedPref = getSharedPreferences("UserSession", Context.MODE_PRIVATE)
             val regUsername = sharedPref.getString("reg_username", null)
             val regPassword = sharedPref.getString("reg_password", null)
 
-            if (!username.isNullOrEmpty() && !password.isNullOrEmpty()) {
-                // Rule 1: username == password
-                val isRule1Valid = (username == password)
-
-                // Rule 2: username & password cocok dengan data registrasi di SharedPreferences
-                val isRule2Valid = (!regUsername.isNullOrEmpty() && !regPassword.isNullOrEmpty() && username == regUsername && password == regPassword)
-
-                if (isRule1Valid || isRule2Valid) {
-                    val editor = sharedPref.edit()
-                    editor.putBoolean("isLogin", true)
-                    editor.putString("username", username)
-                    editor.apply()
-
-                    Toast.makeText(this, "Login Berhasil!", Toast.LENGTH_SHORT).show()
-                    startActivity(Intent(this, MainActivity::class.java))
-                    finish()
-                } else {
-                    Toast.makeText(this, "Username atau Password salah!", Toast.LENGTH_SHORT).show()
-                }
-            } else {
-                Toast.makeText(this, "Isi Username dan Password!", Toast.LENGTH_SHORT).show()
+            // Cek apakah sudah pernah daftar akun dan cocok dengan username yang dimasukkan
+            if (regUsername.isNullOrEmpty() || username != regUsername) {
+                Toast.makeText(
+                    this,
+                    "Akun belum terdaftar! Silakan daftar akun terlebih dahulu.",
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
             }
+
+            // Cek kecocokan password
+            if (password != regPassword) {
+                Toast.makeText(this, "Password salah!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // Login valid
+            sharedPref.edit()
+                .putBoolean("isLogin", true)
+                .putString("username", username)
+                .apply()
+
+            Toast.makeText(this, "Login Berhasil! Selamat datang, $username", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
         }
     }
 }
